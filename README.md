@@ -35,7 +35,7 @@ Terraform provisions CodePipeline, CodeBuild, restricted IAM service roles, priv
 aws sso login --profile security-lab --use-device-code
 Remove-Item Env:AWS_ACCESS_KEY_ID,Env:AWS_SECRET_ACCESS_KEY,Env:AWS_SESSION_TOKEN,Env:AWS_SECURITY_TOKEN -ErrorAction SilentlyContinue
 $env:AWS_PROFILE = 'security-lab'
-$env:AWS_DEFAULT_REGION = 'eu-west-2'
+$env:AWS_DEFAULT_REGION = 'us-east-1'
 aws sts get-caller-identity
 ```
 
@@ -84,7 +84,7 @@ The outputs are **resource references**. For example `aws_s3_bucket.deploy.bucke
 
 ## 5 — Validate the AWS pipeline
 
-In the AWS Console (Region **eu-west-2**):
+In the AWS Console (Region **us-east-1**):
 
 1. **CodeBuild → Build projects**: verify `<name_prefix>-build` exists, with `CODEPIPELINE` source/artifacts and CloudWatch logs.
 2. **CodePipeline → Pipelines**: open `<name_prefix>-pipeline`, start a new execution if required.
