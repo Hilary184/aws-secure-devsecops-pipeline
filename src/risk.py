@@ -5,7 +5,4 @@ def classify_transaction(amount):
         raise ValueError('Amount cannot be negative')
     return 'REVIEW_REQUIRED' if amount >= 10000 else 'STANDARD_REVIEW'
 
-import subprocess
 
-def insecure_example(command):
-    subprocess.run(command, shell=True)
