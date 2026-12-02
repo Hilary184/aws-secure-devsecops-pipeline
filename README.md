@@ -59,7 +59,7 @@ In **Developer Tools / CodeConnections → Connections**, configure or reuse a G
 ## 4 — Configure Terraform
 
 ```powershell
-cd .	erraform
+cd .	terraform
 Copy-Item terraform.tfvars.example terraform.tfvars
 notepad terraform.tfvars
 ```
