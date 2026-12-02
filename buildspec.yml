@@ -1,0 +1,31 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.13
+    commands:
+      - python -m pip install --upgrade pip
+      - python -m pip install 'bandit==1.8.6'
+
+  pre_build:
+    commands:
+      - echo "Running unit tests"
+      - python -m unittest discover -s tests -v
+      - echo "Running Bandit security analysis"
+      - bandit -r src -ll
+
+  build:
+    commands:
+      - echo "Verifying source workspace and release artifact"
+      - pwd
+      - ls -la
+      - ls -la site
+      - test -f site/index.html || { echo "ERROR missing site/index.html in the source revision"; exit 1; }
+      - echo "Release artifact verified"
+
+artifacts:
+  base-directory: site
+  files:
+    - '**/*'
+  discard-paths: no

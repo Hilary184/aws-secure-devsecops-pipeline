@@ -1,0 +1,5 @@
+aws_region        = "eu-west-2"
+github_repository = "YOUR_USERNAME/aws-secure-devsecops-pipeline"
+github_branch     = "main"
+connection_arn    = "arn:aws:codeconnections:eu-west-2:YOUR_ACCOUNT_ID:connection/YOUR_CONNECTION_ID"
+name_prefix       = "banking-devsecops-tf"
