@@ -39,7 +39,7 @@ $env:AWS_DEFAULT_REGION = 'us-east-1'
 aws sts get-caller-identity
 ```
 
-Confirm that the returned AWS account is the intended **sandbox account**. Do not commit credentials.
+Confirm that the returned AWS account is the intended **sandbox account**.
 
 ## 2 — Test locally
 
@@ -59,7 +59,7 @@ In **Developer Tools / CodeConnections → Connections**, configure or reuse a G
 ## 4 — Configure Terraform
 
 ```powershell
-cd .	terraform
+cd .\terraform
 Copy-Item terraform.tfvars.example terraform.tfvars
 notepad terraform.tfvars
 ```
@@ -73,7 +73,7 @@ terraform validate
 terraform plan
 ```
 
-`terraform plan` is sufficient to preview. To save a plan, use `terraform plan -out=lab.tfplan`. If PowerShell shows `Too many command line arguments` despite correct syntax, review `TF_CLI_ARGS` and `TF_CLI_ARGS_plan` environment variables; alternatively use `terraform apply` and examine its fresh interactive plan. Never run an unreviewed apply.
+`terraform plan` is sufficient to preview. To save a plan, use `terraform plan -out"lab.tfplan". If PowerShell shows `Too many command line arguments` despite correct syntax, review `TF_CLI_ARGS` and `TF_CLI_ARGS_plan` environment variables; alternatively use `terraform apply` and examine its fresh interactive plan. Never run an unreviewed apply.
 
 ```powershell
 terraform apply
@@ -108,11 +108,8 @@ Commit to the monitored branch; verify Bandit reports the issue and Build fails.
 
 ## 7 — Portfolio evidence
 
-Capture: architecture diagram, Terraform plan (redacted), resource outputs, CodeBuild test/scan logs, failed build blocked from deployment, manual approval and successful S3 artifact. Explain separation of duties, least privilege, release approvals, limitations and costs. **Do not claim production-grade banking security** for this learning example.
+(I) Google Drive Link - https://drive.google.com/drive/folders/1cGh7zgJbpAO_zl1kGdWV5O42VGXc5AMf?usp=sharing 
 
-## 8 — Cleanup
-
-Back up screenshots and README. Preview `terraform plan -destroy`, then `terraform destroy` after verifying targets. Versioned S3 buckets may require emptying **all versions and delete markers** first. Terraform-managed resources are separate from pre-existing Console-created infrastructure and from the external CodeConnections connection. Check AWS Billing afterward. **Keep Terraform state out of GitHub and do not delete state before cleanup.**
 
 ## Validation caveat
 
